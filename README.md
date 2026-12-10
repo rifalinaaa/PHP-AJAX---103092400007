@@ -9,7 +9,8 @@ Pembuatan Request Asinkron: JavaScript menggunakan fetch() API atau objek XMLHtt
 Pemrosesan di Server: Server (misalnya skrip PHP) menerima permintaan tersebut, memproses data atau melakukan validasi, lalu mengirimkan respons kembali ke browser.
 
 Pembaruan DOM: JavaScript menerima respons dari server dan langsung memperbarui elemen tertentu pada halaman web (DOM) tanpa refresh halaman.
-2. ive Search / Autocomplete: Pada mesin pencari atau situs e-commerce, saat pengguna mengetikkan kata kunci, AJAX mengirimkan input ke server dan langsung menampilkan daftar saran produk atau pencarian di bawah kotak input tanpa memuat ulang halaman.
+
+2. Live Search / Autocomplete: Pada mesin pencari atau situs e-commerce, saat pengguna mengetikkan kata kunci, AJAX mengirimkan input ke server dan langsung menampilkan daftar saran produk atau pencarian di bawah kotak input tanpa memuat ulang halaman.
 
 Validasi Form Real-Time: Saat mendaftar akun baru, AJAX memeriksa apakah username atau email sudah terdaftar di database tepat setelah pengguna selesai mengetik, sehingga pengguna langsung mendapat umpan balik sebelum menekan tombol daftar.
 
