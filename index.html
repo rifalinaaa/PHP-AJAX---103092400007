@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Sapa AJAX dan PHP</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff0f6;
+      display: flex;
+      justify-content: center;
+      padding-top: 50px;
+      margin: 0;
+    }
+    .card {
+      background: #ffffff;
+      padding: 28px 32px;
+      border-radius: 12px;
+      border: 1px solid #ffdeeb;
+      box-shadow: 0 4px 14px rgba(233, 30, 99, 0.12);
+      width: 100%;
+      max-width: 440px;
+      box-sizing: border-box;
+    }
+    h2 {
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-size: 20px;
+      color: #a61e4d;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: #c2255c;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #faa2c1;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 14px;
+      margin-bottom: 16px;
+      background-color: #fff9fb;
+      color: #5c102d;
+      outline: none;
+    }
+    input[type="text"]:focus {
+      border-color: #e64980;
+      box-shadow: 0 0 0 3px rgba(230, 73, 128, 0.15);
+    }
+    .btn-wrapper {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    button {
+      background-color: #e64980;
+      color: #ffffff;
+      border: none;
+      padding: 10px 26px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    button:hover {
+      background-color: #d6336c;
+    }
+    h3 {
+      text-align: center;
+      font-size: 16px;
+      margin: 0 0 10px 0;
+      color: #a61e4d;
+    }
+    .response-box {
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      background-color: #fff0f6;
+      border: 1px solid #fcc2d7;
+      color: #a61e4d;
+    }
+    .response-box.error {
+      background-color: #ffe3ec;
+      border-color: #ff6b9d;
+      color: #9b0036;
+    }
+    .response-box.success {
+      background-color: #ffdeeb;
+      border-color: #e64980;
+      color: #800f3f;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Form Sapa Menggunakan AJAX dan PHP</h2>
+
+    <label for="nama">Masukkan Nama Anda:</label>
+    <input type="text" id="nama" name="nama" placeholder="Contoh: Alex">
+
+    <div class="btn-wrapper">
+      <button type="button" id="btnKirim">Kirim</button>
+    </div>
+
+    <h3>Respon Server:</h3>
+    <div id="responServer" class="response-box">Menunggu input...</div>
+  </div>
+
+  <script>
+    const btnKirim = document.getElementById('btnKirim');
+    const inputNama = document.getElementById('nama');
+    const responServer = document.getElementById('responServer');
+
+    btnKirim.addEventListener('click', function () {
+      const formData = new FormData();
+      formData.append('nama', inputNama.value);
+
+      fetch('server.php', {
+        method: 'POST',
+        body: formData
+      })
+      .then(async (response) => {
+        const text = await response.text();
+        responServer.textContent = text;
+        responServer.classList.remove('error', 'success');
+
+        if (!response.ok) {
+          responServer.classList.add('error');
+        } else {
+          responServer.classList.add('success');
+        }
+      })
+      .catch(() => {
+        responServer.textContent = 'Terjadi kesalahan saat menghubungi server.';
+        responServer.classList.remove('success');
+        responServer.classList.add('error');
+      });
+    });
+  </script>
+
+</body>
+</html>
